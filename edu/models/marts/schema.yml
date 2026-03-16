@@ -31,6 +31,7 @@ models:
         data_type: numeric(10)
       - name: item_total
         description: "항목별 총액"
+        data_type: numeric(10, 2)
   - name: orders_customers_mart
     description: "주문 및 고객 데이터 마트 모델"
     config:
