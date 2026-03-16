@@ -1,0 +1,42 @@
+dbt run이 성공적으로 완료되었으며, 'stg.stg_test001' 모델이 이제 'stg' 스키마에 테이블로 올바르게 생성되었습니다.
+
+최종 dbt run 결과:
+----------------------------------------------------
+Model Name: my_first_dbt_model
+Status: success
+Start Time: 2026-03-15 02:38:45.251236
+End Time: 2026-03-15 02:38:45.254598
+Execution Time (s): 0.003362
+Rows Affected: 2
+Variables: None
+----------------------------------------------------
+----------------------------------------------------
+Model Name: stg_test001
+Status: success
+Start Time: 2026-03-15 02:38:45.325834
+End Time: 2026-03-15 02:38:45.326910
+Execution Time (s): 0.001076
+Rows Affected: 2000
+Variables: None
+----------------------------------------------------
+----------------------------------------------------
+Model Name: my_second_dbt_model
+Status: success
+Start Time: 2026-03-15 02:38:45.349414
+End Time: 2026-03-15 02:38:45.350396
+Execution Time (s): 0.000982
+Rows Affected: -1
+Variables: None
+----------------------------------------------------
+
+'check_table_data.py' 스크립트 결과:
+Connecting to PostgreSQL at 127.0.0.1:5432...
+Executing query: SELECT COUNT(*) FROM edu.test001;
+Count of rows in edu.test001: 2000
+PostgreSQL connection closed.
+Connecting to PostgreSQL at 127.0.0.1:5432...
+Executing query: SELECT COUNT(*) FROM stg.stg_test001;
+Count of rows in stg.stg_test001: 2000
+PostgreSQL connection closed.
+
+이제 'stg.stg_test001' 테이블에 데이터가 올바르게 채워졌음을 확인할 수 있습니다.

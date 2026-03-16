@@ -1,0 +1,33 @@
+dbt run이 성공적으로 완료되었으며, 'stg_test001' 모델이 이제 테이블로 올바르게 생성되었습니다.
+
+업데이트된 매크로 출력 결과는 다음과 같습니다:
+
+----------------------------------------------------
+Model Name: my_first_dbt_model
+Status: success
+Start Time: 2026-03-15 02:34:58.206378
+End Time: 2026-03-15 02:34:58.211127
+Execution Time (s): 0.004749
+Rows Affected: 2
+Variables: None
+----------------------------------------------------
+----------------------------------------------------
+Model Name: stg_test001
+Status: success
+Start Time: 2026-03-15 02:34:58.290234
+End Time: 2026-03-15 02:34:58.291609
+Execution Time (s): 0.001375
+Rows Affected: 2000
+Variables: None
+----------------------------------------------------
+----------------------------------------------------
+Model Name: my_second_dbt_model
+Status: success
+Start Time: 2026-03-15 02:34:58.323925
+End Time: 2026-03-15 02:34:58.325577
+Execution Time (s): 0.001652
+Rows Affected: -1
+Variables: None
+----------------------------------------------------
+
+'stg_test001' 모델의 'Rows Affected'가 이제 2000으로 올바르게 표시됩니다.

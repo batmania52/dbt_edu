@@ -1,0 +1,10 @@
+dbt 모델 실행 시 전달된 'data_interval_start'와 'data_interval_end' 변수가 'admin.dbt_log' 테이블에 성공적으로 기록되는 것을 확인했습니다.
+
+'admin.dbt_log' 테이블의 최신 내용은 다음과 같습니다:
+['log_id', 'model_name', 'status', 'start_time', 'end_time', 'execution_time_seconds', 'rows_affected', 'variables', 'logged_at']
+(19, 'my_second_dbt_model', 'success', datetime.datetime(2026, 3, 15, 2, 51, 36, 193752), datetime.datetime(2026, 3, 15, 2, 51, 36, 195595), Decimal('0.001843'), -1, '{"data_interval_end": "2025-07-01", "data_interval_start": "2025-06-01"}', datetime.datetime(2026, 3, 15, 11, 51, 36, 235776))
+(18, 'stg_test002', 'success', datetime.datetime(2026, 3, 15, 2, 51, 36, 169140), datetime.datetime(2026, 3, 15, 2, 51, 36, 171337), Decimal('0.002197'), 0, '{"data_interval_end": "2025-07-01", "data_interval_start": "2025-06-01"}', datetime.datetime(2026, 3, 15, 11, 51, 36, 234475))
+(17, 'stg_test001', 'success', datetime.datetime(2026, 3, 15, 2, 51, 36, 148429), datetime.datetime(2026, 3, 15, 2, 51, 36, 150227), Decimal('0.001798'), 2000, '{"data_interval_end": "2025-07-01", "data_interval_start": "2025-06-01"}', datetime.datetime(2026, 3, 15, 11, 51, 36, 232929))
+(16, 'my_first_dbt_model', 'success', datetime.datetime(2026, 3, 15, 2, 51, 36, 97860), datetime.datetime(2026, 3, 15, 2, 51, 36, 101802), Decimal('0.003942'), 2, '{"data_interval_end": "2025-07-01", "data_interval_start": "2025-06-01"}', datetime.datetime(2026, 3, 15, 11, 51, 36, 230246))
+
+이제 dbt 모델 실행 시마다 전달된 변수 정보가 'admin.dbt_log' 테이블에 자동으로 기록됩니다.

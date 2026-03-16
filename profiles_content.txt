@@ -1,0 +1,12 @@
+edu:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: 127.0.0.1
+      port: 5432
+      user: pqadmin
+      password: pqadmin
+      dbname: edu
+      schema: stg
+      threads: 1

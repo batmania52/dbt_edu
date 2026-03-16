@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: stg_order
+    description: "주문 데이터의 스테이징 모델"
+    config:
+      materialized: incremental
+      incremental_strategy: append
+      schema: stg
+    columns:
+      - name: order_id
+        description: "주문의 기본 키"
+        data_type: integer
+      - name: customer_id
+        description: "고객에 대한 외래 키"
+        data_type: integer
+      - name: order_date
+        description: "주문 날짜"
+        data_type: timestamp without time zone
+      - name: total_amount
+        description: "주문 총액"
+        data_type: numeric(10)
+  - name: stg_order_items
+    description: "주문 항목 데이터의 스테이징 모델"
+    config:
+      materialized: incremental
+      incremental_strategy: append
+      schema: stg
+    columns:
+      - name: order_item_id
+        description: "주문 항목의 기본 키"
+        data_type: integer
+      - name: order_id
+        description: "주문에 대한 외래 키"
+        data_type: integer
+      - name: product_id
+        description: "상품 ID"
+        data_type: integer
+      - name: quantity
+        description: "상품 수량"
+        data_type: integer
+      - name: price
+        description: "상품 가격"
+        data_type: numeric(10, 2)
+  - name: stg_test001
+    description: "test001 데이터의 스테이징 모델"
+    config:
+      materialized: incremental
+      incremental_strategy: append
+      schema: stg
+    columns:
+      - name: id
+        description: "test001의 기본 키"
+        data_type: integer
+      - name: name
+        description: "test001의 이름"
+        data_type: character varying(100)
+      - name: created_at
+        description: "test001의 생성 타임스탬프"
+        data_type: timestamp without time zone
+  - name: stg_test002
+    description: "test002 데이터의 스테이징 모델"
+    config:
+      materialized: incremental
+      incremental_strategy: append
+      schema: stg
+    columns:
+      - name: id
+        description: "test002의 기본 키"
+        data_type: integer
+      - name: name
+        description: "test002의 이름"
+        data_type: character varying(100)
+      - name: reg_dttm
+        description: "test002의 등록 타임스탬프"
+        data_type: timestamp without time zone
+  - name: stg_customer
+    description: "고객 데이터의 스테이징 모델"
+    config:
+      materialized: incremental
+      incremental_strategy: append
+      schema: stg
+    columns:
+      - name: customer_id
+        description: "고객의 기본 키"
+        data_type: integer
+      - name: customer_name
+        description: "고객 이름"
+        data_type: varchar
+      - name: customer_email
+        description: "고객 이메일"
+        data_type: varchar
+      - name: registration_date
+        description: "고객 등록일"
+        data_type: date
+  - name: stg_product
+    description: "상품 데이터의 스테이징 모델"
+    config:
+      materialized: incremental
+      incremental_strategy: append
+      schema: stg
+    columns:
+      - name: product_id
+        description: "상품의 기본 키"
+        data_type: integer
+      - name: product_name
+        description: "상품 이름"
+        data_type: varchar
+      - name: product_category
+        description: "상품 카테고리"
+        data_type: varchar
+      - name: price
+        description: "상품 가격"
+        data_type: numeric(10, 2)
+      - name: created_date
+        description: "상품 생성일"
+        data_type: date

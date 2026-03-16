@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: edu
+    database: edu # Assuming the database name is 'edu' as per dbconf.json
+    schema: edu
+    tables:
+      - name: test001
+      - name: test002 # Added raw table
+      - name: order # Added raw table
+      - name: order_items # Added raw table

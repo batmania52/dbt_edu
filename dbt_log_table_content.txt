@@ -1,0 +1,9 @@
+dbt run 완료 시 모델별 로그를 'admin.dbt_log' 테이블에 저장하는 기능이 성공적으로 구현되었습니다.
+
+'admin.dbt_log' 테이블의 현재 내용은 다음과 같습니다:
+['log_id', 'model_name', 'status', 'start_time', 'end_time', 'execution_time_seconds', 'rows_affected', 'variables', 'logged_at']
+(3, 'my_second_dbt_model', 'success', datetime.datetime(2026, 3, 15, 2, 40, 41, 664533), datetime.datetime(2026, 3, 15, 2, 40, 41, 665833), Decimal('0.0013'), -1, 'None', datetime.datetime(2026, 3, 15, 11, 40, 41, 699677))
+(2, 'stg_test001', 'success', datetime.datetime(2026, 3, 15, 2, 40, 41, 645159), datetime.datetime(2026, 3, 15, 2, 40, 41, 646326), Decimal('0.001167'), 2000, 'None', datetime.datetime(2026, 3, 15, 11, 40, 41, 698225))
+(1, 'my_first_dbt_model', 'success', datetime.datetime(2026, 3, 15, 2, 40, 41, 566648), datetime.datetime(2026, 3, 15, 2, 40, 41, 569832), Decimal('0.003184'), 2, 'None', datetime.datetime(2026, 3, 15, 11, 40, 41, 695391))
+
+이제 dbt 모델 실행 시마다 해당 정보가 'admin.dbt_log' 테이블에 자동으로 기록됩니다.

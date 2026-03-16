@@ -1,0 +1,31 @@
+dbt run이 성공적으로 완료되었으며, 요청하신 매크로의 출력 결과는 다음과 같습니다:
+
+----------------------------------------------------
+Model Name: my_first_dbt_model
+Status: success
+Start Time: 2026-03-15 02:34:02.719690
+End Time: 2026-03-15 02:34:02.724792
+Execution Time (s): 0.005102
+Rows Affected: 2
+Variables: None
+----------------------------------------------------
+----------------------------------------------------
+Model Name: stg_test001
+Status: success
+Start Time: 2026-03-15 02:34:02.807665
+End Time: 2026-03-15 02:34:02.809264
+Execution Time (s): 0.001599
+Rows Affected: -1
+Variables: None
+----------------------------------------------------
+----------------------------------------------------
+Model Name: my_second_dbt_model
+Status: success
+Start Time: 2026-03-15 02:34:02.837985
+End Time: 2026-03-15 02:34:02.839222
+Execution Time (s): 0.001237
+Rows Affected: -1
+Variables: None
+----------------------------------------------------
+
+'stg_test001' 모델의 'Rows Affected'가 -1인 것은 해당 모델이 뷰(view)로 생성되었기 때문입니다. 뷰는 물리적인 데이터를 저장하지 않으므로 'Rows Affected' 값이 의미가 없습니다.

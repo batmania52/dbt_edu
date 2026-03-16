@@ -1,0 +1,10 @@
+
+CREATE SCHEMA IF NOT EXISTS stg;
+
+CREATE TABLE IF NOT EXISTS stg.stg_test001 (
+    id INTEGER,
+    name VARCHAR(100),
+    value INTEGER,
+    created_at TIMESTAMP,
+    dbt_dttm TIMESTAMP WITHOUT TIME ZONE DEFAULT NOW()
+);
