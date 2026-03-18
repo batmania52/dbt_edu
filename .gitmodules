@@ -1,0 +1,3 @@
+[submodule "refs/edu"]
+	path = refs/edu
+	url = https://github.com/batmania52/dbt_edu_stu.git
