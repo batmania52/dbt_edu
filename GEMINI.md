@@ -14,17 +14,11 @@
 *   [6. 🛠️ Data Integrity Auditor 실행 지침](refs/docs/auditor_guidelines.md)
 *   [7. 데이터 모델 상세 검증 지침](refs/docs/verification_guidelines.md)
 
----
-model: gemini-2.5-flash
-env:
-  GOOGLE_WORKSPACE_PROJECT_ID: "mygws"
-  MAIL_CHECK: "gws gmail +triage --format json | jq '.messages[0:5]'"
----
 
 # Global Settings
 - 이 파일은 특정 프로젝트 외에 공통으로 사용하는 기본 설정입니다.
-- gws CLI를 사용하여 메일과 드라이브를 조회할 때 이 설정을 참조합니다.
-
+## 1. 기본 규칙
+*  1. 파일을 수정하거나 참조해야 할 경우 기억에 우선하지 말고 파일을 먼저 확인 할것
 ## 2. 표준 프로젝트 디렉토리 구조
 
 ```text
